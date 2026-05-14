@@ -1,0 +1,11 @@
+<div class="urgency-bar" [class.visible]="isVisible()">
+  <div class="urgency-content">
+    <div class="urgency-left">
+      <span class="urgency-pulse"></span>
+      <span class="urgency-text">🔥 <strong>33 números disponibles</strong> · Sorteo en <strong>{{ timeLeft() }}</strong></span>
+    </div>
+    <button class="urgency-cta" (click)="scrollToNumbers()">
+      ¡Comprar Ahora! →
+    </button>
+  </div>
+</div>

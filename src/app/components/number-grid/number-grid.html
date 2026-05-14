@@ -1,0 +1,39 @@
+<section class="number-grid-section" id="numeros">
+  <div class="section-header reveal">
+    <div class="section-tag">🎟️ Números</div>
+    <h2>Elige tu <span class="accent">Número</span> de la Suerte</h2>
+    <p>Selecciona un número disponible y compra por WhatsApp</p>
+  </div>
+
+  <div class="grid-legend reveal">
+    <div class="legend-item"><span class="legend-dot available"></span> Disponible ({{ availableCount }})</div>
+    <div class="legend-item"><span class="legend-dot sold"></span> Vendido ({{ soldCount }})</div>
+    <div class="legend-item"><span class="legend-dot reserved"></span> Reservado</div>
+  </div>
+
+  <div class="numbers-grid reveal">
+    @for (slot of numbers(); track slot.number) {
+      <button
+        class="number-cell"
+        [class.sold]="slot.status === 'sold'"
+        [class.reserved]="slot.status === 'reserved'"
+        [class.selected]="selectedNumber() === slot.number"
+        [disabled]="slot.status !== 'available'"
+        (click)="selectNumber(slot)">
+        {{ slot.number }}
+      </button>
+    }
+  </div>
+
+  @if (selectedNumber()) {
+    <div class="selection-bar reveal active">
+      <div class="selection-info">
+        <span class="selection-badge">🎟️</span>
+        <span>Has elegido el número <strong>#{{ selectedNumber() }}</strong></span>
+      </div>
+      <button class="selection-btn" (click)="buySelected()">
+        💬 Comprar por WhatsApp
+      </button>
+    </div>
+  }
+</section>

@@ -1,0 +1,10 @@
+@if (currentToast(); as toast) {
+  <div class="toast" [class.visible]="isVisible()" (click)="dismiss()">
+    <div class="toast-avatar">{{ toast.avatar }}</div>
+    <div class="toast-body">
+      <div class="toast-title">🎟️ <strong>{{ toast.name }}</strong> compró el número <strong>#{{ toast.number }}</strong></div>
+      <div class="toast-time">{{ toast.timeAgo }}</div>
+    </div>
+    <button class="toast-close" aria-label="Cerrar">×</button>
+  </div>
+}

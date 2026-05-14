@@ -1,0 +1,19 @@
+:host { display: block; }
+.confetti-container {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 10000; pointer-events: none; overflow: hidden;
+}
+.confetti-particle {
+  position: absolute; top: -10px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+  opacity: 0.9;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  50% { opacity: 0.8; }
+  100% {
+    transform: translateY(100vh) rotate(720deg) scale(0.3);
+    opacity: 0;
+  }
+}

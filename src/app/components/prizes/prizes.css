@@ -1,0 +1,105 @@
+:host { display: block; }
+.prizes-section { padding: 5rem 2rem; background: white; }
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-tag {
+  display: inline-block; background: var(--pink-soft);
+  color: var(--pink); font-size: 0.8rem; font-weight: 600;
+  padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1rem;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.section-header h2 { font-size: 2.5rem; font-weight: 800; color: var(--blue-dark); }
+.section-header h2 .accent { color: var(--pink); }
+.section-header p { color: #666; font-size: 1.05rem; margin-top: 0.5rem; max-width: 600px; margin-inline: auto; }
+
+.prizes-main {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem; max-width: 1100px; margin: 0 auto 3rem;
+}
+.prize-card {
+  background: white; border-radius: 24px; overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
+  position: relative;
+  perspective: 1000px;
+}
+.prize-card:hover {
+  transform: translateY(-12px) rotateX(2deg) scale(1.03);
+  box-shadow: 0 30px 60px rgba(233,30,140,0.15), 0 15px 30px rgba(0,0,0,0.1);
+}
+.prize-number {
+  position: absolute; top: 16px; left: 16px; z-index: 3;
+  width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.1rem; color: white;
+  background: linear-gradient(135deg, var(--blue-light), var(--blue));
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.prize-number.n1 { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 12px rgba(245,158,11,0.4); }
+.prize-number.n2 { background: linear-gradient(135deg, var(--blue-light), var(--blue)); box-shadow: 0 4px 12px rgba(37,99,235,0.4); }
+.prize-number.n3 { background: linear-gradient(135deg, var(--pink), #c2185b); box-shadow: 0 4px 12px rgba(233,30,140,0.4); }
+.prize-img {
+  width: 100%; height: 240px; object-fit: contain;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff, #f8fafc);
+  padding: 1.5rem;
+  position: relative; overflow: hidden;
+  transition: transform 0.5s ease;
+}
+.prize-card:hover .prize-img { transform: scale(1.05); }
+.prize-img::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: none; transition: left 0.5s;
+}
+.prize-card:hover .prize-img::after { left: 150%; }
+.prize-info { padding: 1.5rem; border-top: 1px solid #f1f5f9; }
+.prize-info h3 { font-size: 1.2rem; font-weight: 700; color: var(--blue-dark); margin-bottom: 0.3rem; }
+.prize-info p { color: #666; font-size: 0.9rem; }
+.prize-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--pink-soft), #fce7f3);
+  color: var(--pink); border: 1px solid rgba(233,30,140,0.15);
+  font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.9rem;
+  border-radius: 50px; margin-top: 0.5rem;
+  animation: badgeGlow 2s ease-in-out infinite;
+}
+@keyframes badgeGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(233,30,140,0.2); }
+  50% { box-shadow: 0 0 0 6px rgba(233,30,140,0); }
+}
+
+.prizes-secondary {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem; max-width: 1100px; margin: 0 auto 3rem;
+}
+.prize-card-sm {
+  background: white; border-radius: 20px; padding: 1.5rem;
+  text-align: center; box-shadow: var(--shadow);
+  transition: transform 0.3s; position: relative;
+}
+.prize-card-sm:hover { transform: translateY(-6px); }
+.prize-card-sm .prize-number {
+  position: relative; top: auto; left: auto;
+  margin: 0 auto 1rem; width: 36px; height: 36px; font-size: 0.95rem;
+}
+.prize-card-sm img { width: 100%; height: 140px; object-fit: contain; margin-bottom: 1rem; }
+.prize-card-sm h4 { font-size: 1rem; font-weight: 700; color: var(--blue-dark); }
+
+.prizes-surprise {
+  display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+  max-width: 800px; margin: 0 auto;
+}
+.surprise-card {
+  background: linear-gradient(135deg, var(--pink-soft), #fce7f3);
+  border: 2px dashed var(--pink-light); border-radius: 20px;
+  padding: 2rem; text-align: center; width: 200px;
+  transition: transform 0.3s;
+}
+.surprise-card:hover { transform: scale(1.05) rotate(2deg); }
+.surprise-card img { width: 80px; height: 80px; object-fit: contain; margin-bottom: 1rem; }
+.surprise-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--pink); }
+.surprise-card p { font-size: 0.8rem; color: #999; }
+
+@media (max-width: 768px) {
+  .prizes-main { grid-template-columns: 1fr; }
+  .section-header h2 { font-size: 1.8rem; }
+}

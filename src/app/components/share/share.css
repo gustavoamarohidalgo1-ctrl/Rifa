@@ -1,0 +1,39 @@
+:host { display: block; }
+.share-section {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, var(--pink), #c2185b, #9c27b0);
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.share-bg-pattern {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 20px,
+    rgba(255,255,255,0.03) 20px,
+    rgba(255,255,255,0.03) 40px
+  );
+}
+.share-section h2 { color: white; font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; position: relative; }
+.share-section p { color: rgba(255,255,255,0.85); margin-bottom: 2rem; position: relative; }
+.share-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 0.8rem 1.8rem; border-radius: 50px;
+  font-weight: 600; font-size: 0.95rem; cursor: pointer;
+  border: none; font-family: inherit;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+}
+.share-btn:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+.share-btn.whatsapp { background: #25d366; color: white; }
+.share-btn.facebook { background: #1877f2; color: white; }
+.share-btn.tiktok { background: #010101; color: white; }
+.share-btn.copy { background: white; color: var(--blue-dark); }
+
+@media (max-width: 768px) {
+  .share-section h2 { font-size: 1.5rem; }
+  .share-buttons { gap: 0.8rem; }
+  .share-btn { font-size: 0.85rem; padding: 0.7rem 1.3rem; }
+}

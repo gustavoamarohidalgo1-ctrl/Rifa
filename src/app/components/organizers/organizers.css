@@ -1,0 +1,65 @@
+:host { display: block; }
+.organizers-section {
+  padding: 5rem 2rem;
+  background: linear-gradient(180deg, var(--blue-dark) 0%, #162d54 100%);
+}
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-tag {
+  display: inline-block;
+  background: rgba(233,30,140,0.15); color: var(--pink-light);
+  font-size: 0.8rem; font-weight: 600;
+  padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1rem;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.section-header h2 { font-size: 2.5rem; font-weight: 800; color: white; }
+.section-header h2 .accent { color: var(--pink-light); }
+.section-header p { color: rgba(255,255,255,0.6); font-size: 1.05rem; margin-top: 0.5rem; }
+
+.organizers-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; max-width: 1000px; margin: 0 auto;
+}
+.organizer-card {
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px; padding: 2.5rem 2rem;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative; overflow: hidden;
+}
+.organizer-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--pink), var(--blue-light), var(--gold));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.5s;
+}
+.organizer-card:hover::before { transform: scaleX(1); }
+.organizer-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255,255,255,0.1);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.organizer-avatar {
+  font-size: 3rem; margin-bottom: 1rem;
+  width: 80px; height: 80px; margin-inline: auto;
+  background: rgba(233,30,140,0.15);
+  border-radius: 50%; display: flex;
+  align-items: center; justify-content: center;
+  transition: transform 0.3s;
+}
+.organizer-card:hover .organizer-avatar { transform: scale(1.15) rotate(5deg); }
+.organizer-card h4 {
+  color: white; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.3rem;
+}
+.organizer-role {
+  color: var(--pink-light); font-size: 0.8rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;
+}
+.organizer-card p {
+  color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .organizers-grid { grid-template-columns: 1fr; max-width: 400px; }
+  .section-header h2 { font-size: 1.8rem; }
+}

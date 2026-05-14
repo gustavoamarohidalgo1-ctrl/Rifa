@@ -1,0 +1,18 @@
+<section class="hero" id="hero">
+  <div class="hero-particles" #particles></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">💖 Cadena de Solidaridad</div>
+      <h1>Gran <span class="highlight">Rifa</span><br>Pro Salud</h1>
+      <p>Tu apoyo hoy, hace la diferencia. Participa por solo <strong>S/ 10</strong> y gana uno de los <strong>10 increíbles premios</strong>. Juntos podemos ayudar. 🙏</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" (click)="onCtaClick($event)">💝 ¡Comprar mi Número!</button>
+        <a href="#premios" class="btn-secondary">🎁 Ver Premios</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="img/hero.png" alt="Solidaridad por la salud">
+    </div>
+  </div>
+  <app-confetti />
+</section>

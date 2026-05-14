@@ -1,0 +1,17 @@
+<section class="organizers-section">
+  <div class="section-header reveal">
+    <div class="section-tag">👥 Organizadores</div>
+    <h2>¿Quiénes <span class="accent">Organizan</span> esta Rifa?</h2>
+    <p>Un equipo comprometido con la causa y la transparencia</p>
+  </div>
+  <div class="organizers-grid">
+    @for (org of organizers; track org.name) {
+      <div class="organizer-card reveal">
+        <div class="organizer-avatar">{{ org.avatar }}</div>
+        <h4>{{ org.name }}</h4>
+        <div class="organizer-role">{{ org.role }}</div>
+        <p>{{ org.message }}</p>
+      </div>
+    }
+  </div>
+</section>

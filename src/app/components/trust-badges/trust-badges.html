@@ -1,0 +1,18 @@
+<section class="trust-section">
+  <div class="section-header reveal">
+    <div class="section-tag">✅ Confianza</div>
+    <h2>¿Por qué <span class="accent">Confiar</span>?</h2>
+    <p>Transparencia y compromiso en cada paso</p>
+  </div>
+  <div class="trust-grid">
+    @for (badge of badges; track badge.title) {
+      <div class="trust-card reveal">
+        <div class="trust-icon-wrap">
+          <div class="trust-icon">{{ badge.icon }}</div>
+        </div>
+        <h4>{{ badge.title }}</h4>
+        <p>{{ badge.description }}</p>
+      </div>
+    }
+  </div>
+</section>

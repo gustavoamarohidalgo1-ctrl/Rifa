@@ -1,0 +1,16 @@
+:host { display: block; }
+.whatsapp-float {
+  position: fixed; bottom: 30px; right: 30px; z-index: 999;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #25d366; color: white; font-size: 2rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(37,211,102,0.4);
+  cursor: pointer; transition: transform 0.3s;
+  text-decoration: none;
+  animation: whatsappPulse 2s infinite;
+}
+.whatsapp-float:hover { transform: scale(1.1); }
+@keyframes whatsappPulse {
+  0%, 100% { box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 6px 30px rgba(37,211,102,0.6), 0 0 0 15px rgba(37,211,102,0.1); }
+}

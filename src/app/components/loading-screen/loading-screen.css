@@ -1,0 +1,70 @@
+:host { display: block; }
+.loading-overlay {
+  position: fixed; inset: 0; z-index: 9999;
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 40%, #1e4a8a 100%);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.loading-overlay.exit { opacity: 0; transform: scale(1.1); pointer-events: none; }
+
+.loading-content { position: relative; z-index: 2; text-align: center; }
+.loading-logo { margin-bottom: 2.5rem; }
+.logo-heart {
+  font-size: 4rem; margin-bottom: 1rem;
+  animation: heartBeat 1.2s ease-in-out infinite;
+}
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+  60% { transform: scale(1); }
+}
+.loading-logo h1 {
+  font-size: 2.5rem; font-weight: 900; color: white;
+}
+.loading-logo h1 span {
+  background: linear-gradient(135deg, var(--pink), var(--pink-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.loading-bar-track {
+  width: 280px; height: 6px; border-radius: 10px;
+  background: rgba(255,255,255,0.15); margin: 0 auto 1.5rem;
+  overflow: hidden;
+}
+.loading-bar-fill {
+  height: 100%; border-radius: 10px;
+  background: linear-gradient(90deg, var(--pink), var(--pink-light), var(--gold));
+  transition: width 0.3s ease;
+  box-shadow: 0 0 15px rgba(233,30,140,0.5);
+}
+.loading-text { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 1rem; }
+.loading-dots { display: flex; gap: 8px; justify-content: center; }
+.loading-dots span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--pink-light);
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotPulse {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Background animated circles */
+.loading-bg-circles { position: absolute; inset: 0; overflow: hidden; }
+.circle {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(233,30,140,0.15), transparent);
+  animation: circleFloat 8s ease-in-out infinite;
+}
+.c1 { width: 300px; height: 300px; top: -100px; left: -50px; animation-delay: 0s; }
+.c2 { width: 200px; height: 200px; bottom: -60px; right: -40px; animation-delay: 2s; }
+.c3 { width: 150px; height: 150px; top: 50%; left: 60%; animation-delay: 4s; }
+@keyframes circleFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.1); }
+  66% { transform: translate(-15px, 15px) scale(0.95); }
+}

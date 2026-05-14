@@ -1,0 +1,32 @@
+<section class="testimonials-section">
+  <div class="section-header reveal">
+    <div class="section-tag">❤️ Testimonios</div>
+    <h2>Lo que dice nuestra <span class="accent">Comunidad</span></h2>
+    <p>Personas que ya forman parte de esta cadena de solidaridad</p>
+  </div>
+  <div class="carousel reveal">
+    <button class="carousel-btn prev" (click)="prev()" aria-label="Anterior">‹</button>
+    <div class="testimonial-card" [class.transitioning]="isTransitioning()">
+      <div class="quote-icon">"</div>
+      <p class="testimonial-text">{{ current.text }}</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">{{ current.avatar }}</div>
+        <div class="author-info">
+          <strong>{{ current.name }}</strong>
+          <span>{{ current.role }}</span>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-btn next" (click)="next()" aria-label="Siguiente">›</button>
+  </div>
+  <div class="carousel-dots reveal">
+    @for (t of testimonials; track t.name; let i = $index) {
+      <button
+        class="dot"
+        [class.active]="i === currentIndex()"
+        (click)="goTo(i)"
+        [attr.aria-label]="'Testimonio ' + (i + 1)">
+      </button>
+    }
+  </div>
+</section>

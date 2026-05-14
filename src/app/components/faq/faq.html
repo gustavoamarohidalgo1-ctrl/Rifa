@@ -1,0 +1,22 @@
+<section class="faq-section" id="faq">
+  <div class="section-header reveal">
+    <div class="section-tag">❓ FAQ</div>
+    <h2>Preguntas <span class="accent">Frecuentes</span></h2>
+    <p>Todo lo que necesitas saber sobre la rifa</p>
+  </div>
+  <div class="faq-list">
+    @for (faq of faqs; track faq.question; let i = $index) {
+      <div class="faq-item reveal" [class.active]="activeIndex() === i">
+        <button class="faq-question" (click)="toggle(i)">
+          <span>{{ faq.question }}</span>
+          <span class="faq-icon">{{ activeIndex() === i ? '−' : '+' }}</span>
+        </button>
+        @if (activeIndex() === i) {
+          <div class="faq-answer">
+            <p>{{ faq.answer }}</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

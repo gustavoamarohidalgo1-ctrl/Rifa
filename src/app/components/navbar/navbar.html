@@ -1,0 +1,14 @@
+<nav class="navbar" [class.scrolled]="isScrolled()">
+  <div class="nav-logo" (click)="scrollTo('hero')">✚ Rifa <span>Pro Salud</span></div>
+  <ul class="nav-links" [class.active]="menuOpen()">
+    <li><a [class.active-link]="activeSection() === 'premios'" (click)="scrollTo('premios')">Premios</a></li>
+    <li><a [class.active-link]="activeSection() === 'numeros'" (click)="scrollTo('numeros')">Números</a></li>
+    <li><a [class.active-link]="activeSection() === 'como-participar'" (click)="scrollTo('como-participar')">Cómo Participar</a></li>
+    <li><a [class.active-link]="activeSection() === 'causa'" (click)="scrollTo('causa')">La Causa</a></li>
+    <li><a [class.active-link]="activeSection() === 'faq'" (click)="scrollTo('faq')">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" (click)="scrollTo('numeros')">¡Quiero Participar!</button>
+  <button class="hamburger" [class.open]="menuOpen()" (click)="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>

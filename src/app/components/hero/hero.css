@@ -1,0 +1,103 @@
+:host { display: block; }
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 50%, #1e4a8a 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  padding: 6rem 2rem 4rem;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 50%, rgba(233,30,140,0.15) 0%, transparent 50%),
+              radial-gradient(circle at 70% 80%, rgba(37,99,235,0.2) 0%, transparent 50%);
+}
+.hero-particles { position: absolute; inset: 0; overflow: hidden; }
+:host ::ng-deep .particle {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  animation: particleFloat 8s infinite ease-in-out;
+}
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-80px) scale(1.2); opacity: 0.7; }
+}
+.hero-content {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: 4rem;
+  max-width: 1200px; width: 100%;
+}
+.hero-text { flex: 1; color: white; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(233,30,140,0.2); border: 1px solid rgba(233,30,140,0.4);
+  padding: 0.5rem 1.2rem; border-radius: 50px;
+  font-size: 0.85rem; color: var(--pink-light); margin-bottom: 1.5rem;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(233,30,140,0.3); } 50% { box-shadow: 0 0 0 12px rgba(233,30,140,0); } }
+.hero-text h1 {
+  font-size: 3.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 1rem;
+  animation: heroTextIn 1s ease 0.3s both;
+}
+@keyframes heroTextIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-text h1 .highlight {
+  background: linear-gradient(90deg, var(--pink), var(--pink-light), var(--gold), var(--pink));
+  background-size: 300% 100%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.hero-text p {
+  font-size: 1.15rem; color: rgba(255,255,255,0.8); margin-bottom: 2rem;
+  line-height: 1.7; max-width: 500px;
+  animation: heroTextIn 1s ease 0.5s both;
+}
+.hero-buttons { animation: heroTextIn 1s ease 0.7s both; }
+.hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink), #c2185b);
+  color: white; border: none; padding: 1rem 2.5rem;
+  border-radius: 50px; font-size: 1.05rem; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(233,30,140,0.4); }
+.btn-secondary {
+  background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.3);
+  color: white; padding: 1rem 2.5rem; border-radius: 50px;
+  font-size: 1.05rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  transition: all 0.3s; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.2); border-color: white; }
+.hero-image {
+  flex: 1; display: flex; justify-content: center;
+  animation: heroTextIn 1.2s ease 0.9s both;
+}
+.hero-image img {
+  width: 100%; max-width: 420px; border-radius: 30px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.3), 0 0 60px rgba(233,30,140,0.15);
+  animation: heroFloat 4s ease-in-out infinite;
+  border: 3px solid rgba(255,255,255,0.1);
+}
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(1deg); }
+}
+
+@media (max-width: 768px) {
+  .hero-content { flex-direction: column; text-align: center; padding-top: 2rem; }
+  .hero-text h1 { font-size: 2.2rem; }
+  .hero-text p { margin-inline: auto; }
+  .hero-buttons { justify-content: center; }
+  .hero-image img { max-width: 280px; }
+}

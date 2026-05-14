@@ -1,0 +1,18 @@
+<section class="progress-section">
+  <div class="progress-content reveal">
+    <div class="progress-icon">🔥</div>
+    <h3>¡Los números se están agotando!</h3>
+    <p>Ya se vendieron <strong>{{ sold() }}</strong> de <strong>{{ total }}</strong> números</p>
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="percentage()">
+        <span class="progress-glow"></span>
+      </div>
+    </div>
+    <div class="progress-labels">
+      <span>0</span>
+      <span class="progress-percent">{{ percentage() }}% vendido</span>
+      <span>{{ total }}</span>
+    </div>
+    <p class="progress-cta">⚡ ¡No te quedes sin tu número! Quedan solo <strong>{{ total - sold() }}</strong> disponibles</p>
+  </div>
+</section>

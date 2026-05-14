@@ -1,0 +1,44 @@
+<section class="countdown-section">
+  <div class="countdown-content reveal">
+    <div class="countdown-icon">📺</div>
+    <h3>Transmisión EN VIVO</h3>
+    <p class="countdown-date">Viernes 05 de Junio, 7:00 PM</p>
+  </div>
+  <div class="countdown-grid reveal">
+    <div class="countdown-item">
+      <div class="flip-card">
+        <div class="flip-top">{{ days() }}</div>
+        <div class="flip-divider"></div>
+        <div class="flip-bottom">{{ days() }}</div>
+      </div>
+      <div class="countdown-label">Días</div>
+    </div>
+    <div class="countdown-separator">:</div>
+    <div class="countdown-item">
+      <div class="flip-card">
+        <div class="flip-top">{{ hours() }}</div>
+        <div class="flip-divider"></div>
+        <div class="flip-bottom">{{ hours() }}</div>
+      </div>
+      <div class="countdown-label">Horas</div>
+    </div>
+    <div class="countdown-separator">:</div>
+    <div class="countdown-item">
+      <div class="flip-card">
+        <div class="flip-top">{{ minutes() }}</div>
+        <div class="flip-divider"></div>
+        <div class="flip-bottom">{{ minutes() }}</div>
+      </div>
+      <div class="countdown-label">Minutos</div>
+    </div>
+    <div class="countdown-separator">:</div>
+    <div class="countdown-item">
+      <div class="flip-card" [class.flipping]="isFlipping()">
+        <div class="flip-top">{{ seconds() }}</div>
+        <div class="flip-divider"></div>
+        <div class="flip-bottom">{{ seconds() }}</div>
+      </div>
+      <div class="countdown-label">Segundos</div>
+    </div>
+  </div>
+</section>

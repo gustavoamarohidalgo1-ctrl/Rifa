@@ -1,0 +1,22 @@
+@if (!isHidden()) {
+  <div class="loading-overlay" [class.exit]="isExiting()">
+    <div class="loading-content">
+      <div class="loading-logo">
+        <div class="logo-heart">💖</div>
+        <h1>Rifa <span>Pro Salud</span></h1>
+      </div>
+      <div class="loading-bar-track">
+        <div class="loading-bar-fill" [style.width.%]="progress()"></div>
+      </div>
+      <p class="loading-text">{{ loadingText() }}</p>
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="loading-bg-circles">
+      <div class="circle c1"></div>
+      <div class="circle c2"></div>
+      <div class="circle c3"></div>
+    </div>
+  </div>
+}

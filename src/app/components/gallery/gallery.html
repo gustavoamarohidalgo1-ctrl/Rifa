@@ -1,0 +1,31 @@
+<section class="gallery-section">
+  <div class="section-header reveal">
+    <div class="section-tag">📸 Galería</div>
+    <h2>Nuestra <span class="accent">Comunidad</span> en Acción</h2>
+    <p>Momentos que reflejan el amor y la solidaridad de nuestra iglesia</p>
+  </div>
+  <div class="gallery-grid">
+    @for (img of images; track img.src) {
+      <div class="gallery-item reveal" (click)="openLightbox(img)">
+        <img [src]="img.src" [alt]="img.alt" loading="lazy">
+        <div class="gallery-overlay">
+          <span class="gallery-zoom">🔍</span>
+          <p>{{ img.caption }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Lightbox -->
+@if (lightboxOpen()) {
+  <div class="lightbox" (click)="closeLightbox()">
+    <button class="lightbox-close" aria-label="Cerrar">×</button>
+    @if (lightboxImage(); as img) {
+      <div class="lightbox-content" (click)="$event.stopPropagation()">
+        <img [src]="img.src" [alt]="img.alt">
+        <p class="lightbox-caption">{{ img.caption }}</p>
+      </div>
+    }
+  </div>
+}

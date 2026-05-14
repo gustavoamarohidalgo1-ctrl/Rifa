@@ -1,0 +1,71 @@
+:host { display: block; }
+.countdown-section {
+  background: linear-gradient(135deg, var(--pink), #c2185b, #9c1464);
+  padding: 4rem 2rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+.countdown-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+              radial-gradient(circle at 80% 30%, rgba(255,255,255,0.05) 0%, transparent 50%);
+}
+.countdown-content { position: relative; z-index: 2; margin-bottom: 2rem; }
+.countdown-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.countdown-content h3 { color: white; font-size: 1.8rem; font-weight: 800; }
+.countdown-date {
+  color: rgba(255,255,255,0.8); font-size: 1.1rem; margin-top: 0.3rem;
+  font-weight: 400;
+}
+.countdown-grid {
+  display: flex; justify-content: center; align-items: flex-start;
+  gap: 0.8rem; flex-wrap: wrap; position: relative; z-index: 2;
+}
+.countdown-separator {
+  color: rgba(255,255,255,0.6); font-size: 2.5rem; font-weight: 800;
+  margin-top: 0.8rem; animation: separatorPulse 1s ease-in-out infinite;
+}
+@keyframes separatorPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.countdown-item { text-align: center; }
+.flip-card {
+  background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px; min-width: 90px;
+  overflow: hidden; position: relative;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.flip-top {
+  font-size: 2.8rem; font-weight: 900; color: white; line-height: 1;
+  padding: 1rem 1.2rem 0.3rem;
+  background: rgba(255,255,255,0.05);
+}
+.flip-divider {
+  height: 1px; width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+}
+.flip-bottom {
+  font-size: 2.8rem; font-weight: 900; color: rgba(255,255,255,0.7);
+  line-height: 1; padding: 0.3rem 1.2rem 1rem;
+}
+.flip-card.flipping {
+  animation: flipPop 0.3s ease;
+}
+@keyframes flipPop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.countdown-label {
+  font-size: 0.7rem; color: rgba(255,255,255,0.7);
+  text-transform: uppercase; letter-spacing: 2px; margin-top: 0.6rem;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .flip-top, .flip-bottom { font-size: 2rem; }
+  .flip-card { min-width: 65px; }
+  .countdown-separator { font-size: 1.8rem; margin-top: 0.5rem; }
+  .countdown-content h3 { font-size: 1.4rem; }
+}

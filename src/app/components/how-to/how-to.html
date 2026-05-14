@@ -1,0 +1,16 @@
+<section class="how-section" id="como-participar">
+  <div class="section-header reveal">
+    <div class="section-tag">Participa</div>
+    <h2>¿Cómo <span class="accent">Participar</span>?</h2>
+    <p>Es muy fácil, sigue estos pasos</p>
+  </div>
+  <div class="steps-grid">
+    @for (step of steps; track step.num) {
+      <div class="step-card reveal">
+        <div class="step-num">{{ step.num }}</div>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.desc }}</p>
+      </div>
+    }
+  </div>
+</section>

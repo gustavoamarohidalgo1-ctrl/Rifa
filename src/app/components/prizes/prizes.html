@@ -1,0 +1,49 @@
+<section class="prizes-section" id="premios">
+  <div class="section-header reveal">
+    <div class="section-tag">🎉 Premios</div>
+    <h2>Conoce los <span class="accent">10 Premios</span></h2>
+    <p>Cada número tiene la oportunidad de ganar cualquiera de estos increíbles premios</p>
+  </div>
+
+  <!-- Top 3 -->
+  <div class="prizes-main">
+    @for (prize of mainPrizes; track prize.number) {
+      <div class="prize-card reveal">
+        <div class="prize-number" [class]="prize.colorClass">{{ prize.number }}</div>
+        <img [src]="prize.image" [alt]="prize.name" class="prize-img">
+        <div class="prize-info">
+          <h3>{{ prize.emoji }} {{ prize.name }}</h3>
+          <p>{{ prize.description }}</p>
+          @if (prize.badge) {
+            <span class="prize-badge">{{ prize.badge }}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Secondary -->
+  <div class="prizes-secondary">
+    @for (prize of secondaryPrizes; track prize.number) {
+      <div class="prize-card-sm reveal">
+        <div class="prize-number">{{ prize.number }}</div>
+        <img [src]="prize.image" [alt]="prize.name">
+        <h4>{{ prize.emoji }} {{ prize.name }}</h4>
+      </div>
+    }
+  </div>
+
+  <!-- Surprise -->
+  <div class="section-header reveal">
+    <h2 style="font-size:1.5rem;">¡Además hay <span class="accent">3 Premios Sorpresa</span>! 🎉</h2>
+  </div>
+  <div class="prizes-surprise">
+    @for (num of surprisePrizes; track num) {
+      <div class="surprise-card reveal">
+        <img src="img/sorpresa.png" [alt]="'Premio ' + num">
+        <h4>Premio #{{ num }}</h4>
+        <p>¡Sorpresa!</p>
+      </div>
+    }
+  </div>
+</section>

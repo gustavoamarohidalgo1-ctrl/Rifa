@@ -1,0 +1,29 @@
+:host { display: block; }
+.stats-section {
+  padding: 3.5rem 2rem;
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+  position: relative; overflow: hidden;
+}
+.stats-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(233,30,140,0.12) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 50%, rgba(37,99,235,0.12) 0%, transparent 50%);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+  max-width: 1000px; margin: 0 auto; position: relative; z-index: 2;
+}
+.stat-card { text-align: center; }
+.stat-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.stat-value {
+  font-size: 3rem; font-weight: 900; color: white; line-height: 1;
+  background: linear-gradient(135deg, white, var(--pink-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-top: 0.3rem; font-weight: 500; }
+
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .stat-value { font-size: 2.2rem; }
+}
